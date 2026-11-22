@@ -67,7 +67,7 @@ CREATE TABLE categories (
 CREATE INDEX idx_notes_updated ON notes(updated_at);
 ```
 
-`notes` 上的索引服务默认的按修改时间排序。分类的笔记数用相关子查询现算，不存冗余字段。
+`idx_notes_updated` 只对单纯按修改时间排序有用；列表默认排序以 `pinned` 打头，实测会走临时 B 树，真要消除排序开销得换成 `(pinned, updated_at)` 复合索引。分类的笔记数用相关子查询现算，不存冗余字段。
 
 ### 查询
 
