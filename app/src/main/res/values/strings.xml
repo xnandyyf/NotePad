@@ -6,6 +6,8 @@
     <string name="search_hint">搜索标题或内容</string>
     <string name="category_all">全部</string>
     <string name="empty_notes">还没有笔记，点右下角按钮新建一条</string>
+    <string name="empty_search">没有匹配的笔记，换个关键词试试</string>
+    <string name="empty_category">这个分类下还没有笔记</string>
     <string name="menu_sort">排序</string>
     <string name="menu_sort_updated">按修改时间</string>
     <string name="menu_sort_created">按创建时间</string>

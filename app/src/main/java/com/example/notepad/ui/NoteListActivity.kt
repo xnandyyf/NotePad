@@ -188,6 +188,14 @@ class NoteListActivity : AppCompatActivity() {
         val notes = db.listNotes(keyword, selectedCategoryId, sortOrder)
         adapter.submit(notes)
         emptyView.visibility = if (notes.isEmpty()) android.view.View.VISIBLE else android.view.View.GONE
+        // 空状态按“无数据 / 搜索无结果 / 分类为空”分开提示，避免搜索无果时误以为是还没有笔记
+        emptyView.setText(
+            when {
+                keyword.isNotBlank() -> R.string.empty_search
+                selectedCategoryId != null -> R.string.empty_category
+                else -> R.string.empty_notes
+            }
+        )
         toolbar.subtitle = getString(R.string.note_count, notes.size)
     }
 
